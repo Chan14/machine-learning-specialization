@@ -198,7 +198,7 @@ def lloyd(
     mus = np.array(mu, dtype=float)  # always a copy; caller's array is untouched
     if mus.shape != (K, n) or not np.isfinite(mus).all():
         raise ValueError(
-            f"mu must have shape {(K, n)} and finite values. " f"Got shape={mus.shape}."
+            f"mu must have shape {(K, n)} and finite values. Got shape={mus.shape}."
         )
 
     labels_old = None
