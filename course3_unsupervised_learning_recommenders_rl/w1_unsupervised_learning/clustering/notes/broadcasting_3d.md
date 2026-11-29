@@ -4,7 +4,7 @@
 
 The trick:
 
-```
+```python
 labels = ((X[:, None, :] - C[None, :, :]) ** 2).sum(axis=-1).argmin(axis=-1)
 ```
 
@@ -22,7 +22,7 @@ labels = ((X[:, None, :] - C[None, :, :]) ** 2).sum(axis=-1).argmin(axis=-1)
 
 ![Step 3: both arrays broadcast to (4, 3, 2)](images/broadcasting/step3_broadcast.png)
 
-**Steps 4–7**
+**Steps 4–7 — Distances and labels.**
 
 - **Step 4:** element-wise subtraction → (4, 3, 2)
 - **Step 5:** element-wise squaring → (4, 3, 2)

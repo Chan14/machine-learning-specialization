@@ -141,7 +141,7 @@ In progress.
         - [Creating bad k-means local minima](course3_unsupervised_learning_recommenders_rl/w1_unsupervised_learning/clustering/my_code/scratch/creating_kmeans_bad_local_minima.ipynb)
         - [k-means++ initialization](course3_unsupervised_learning_recommenders_rl/w1_unsupervised_learning/clustering/my_code/scratch/kmeans_plus_plus_scratchwork.ipynb)
         - [Feature scaling and k-means](course3_unsupervised_learning_recommenders_rl/w1_unsupervised_learning/clustering/my_code/scratch/feature_scaling_kmeans.ipynb)
-        - [Kruskal's MST, union-find, and HDBSCAN](course3_unsupervised_learning_recommenders_rl/w1_unsupervised_learnin
+        - [Kruskal's MST, union-find, and HDBSCAN](course3_unsupervised_learning_recommenders_rl/w1_unsupervised_learning/clustering/my_code/scratch/kruskal_mst_union_find_and_hdbscan.ipynb)
   - Anomaly detection (coming next)
 - [Course 3 scratch](course3_unsupervised_learning_recommenders_rl/scratch)
   - [NumPy views vs copies](course3_unsupervised_learning_recommenders_rl/scratch/numpy_views_vs_copies.ipynb)
