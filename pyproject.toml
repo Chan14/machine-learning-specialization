@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mlspec"
 version = "0.1.0"
-description = "Chan's Machine Learning Specialization work: labs, practice, and reusable code."
+description = "My Machine Learning Specialization work: labs, practice, and reusable code."
 readme = "README.md"
 requires-python = ">=3.12"
 authors = [{ name = "Chan" }]
 # What the code in this repo imports (src/, labs, notebooks).
-# requirements.txt is the exact pinned snapshot of the env that runs it all.
+# uv.lock is the exact pinned snapshot of the environment that runs it all.
 dependencies = [
     "numpy>=2.0",
     "pandas>=2.2",
@@ -20,23 +20,19 @@ dependencies = [
     "tensorflow>=2.18",
     "xgboost>=2.0",
     "networkx>=3.3",
-    "pydot>=3.0",          # networkx graphviz_layout; also needs Graphviz `dot` (brew install graphviz)
+    "pydot>=3.0",        # networkx graphviz_layout; also needs Graphviz `dot` (brew install graphviz)
     "sympy>=1.13",
     "seaborn>=0.13",
     "pillow>=10.0",
     "ipywidgets>=8.1",
     "ipympl>=0.9",
+    "hdbscan>=0.8",
+    "torch>=2.5",
 ]
 
-[project.optional-dependencies]
-# pip install -e ".[dev]"
-dev = [
-    "pytest>=8.0",
-    "ruff>=0.6",
-    "nbstripout>=0.7",
-    "jupyterlab>=4.0",
-    "ipykernel>=6.29",
-]
+[dependency-groups]
+# Installed by `uv sync` by default.
+dev = ["pytest>=8.0", "ruff>=0.6", "jupyterlab>=4.0", "ipykernel>=6.29"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -173,8 +173,8 @@ In progress.
 ```
 machine-learning-specialization/
 ├── pyproject.toml          # package metadata, dependencies, pytest and ruff config
-├── requirements.txt        # exact pinned snapshot of ml-spec-env
-├── .python-version         # pinned interpreter (3.12)
+├── uv.lock                 # exact pinned snapshot of the environment
+├── .python-version         # pinned interpreter (3.12), read by uv
 ├── course1_supervised_learning/
 │   ├── certificate/
 │   └── w1_.../ w2_.../ w3_.../        # one folder per week
@@ -212,32 +212,35 @@ machine-learning-specialization/
 
 ### Setup
 
-The environment is the pyenv virtualenv `ml-spec-env` (Python 3.12). TensorFlow
-is heavily used here, so this repo stays on 3.12.
+The environment is managed by [uv](https://docs.astral.sh/uv/): a `.venv` in the
+repo root (prompt name `ml-spec-env`, Python 3.12). TensorFlow is heavily used
+here, so this repo stays on 3.12.
 
 One time, from the repo root:
 
 ```bash
 brew install graphviz              # system tool `dot`, used by the decision tree plots
-pyenv activate ml-spec-env
-pip install -e ".[dev]"            # editable install of mlspec + dev tools
-nbstripout --install               # strip notebook outputs on commit; local files keep them
-pytest                             # expect all tests to pass
+uv sync                            # creates .venv, installs mlspec (editable) + dev tools
+uv run pytest                      # expect all tests to pass
 ```
 
-To rebuild the exact environment on a new machine:
-`pip install -r requirements.txt && pip install -e . --no-deps`.
-After changing the environment, refresh the snapshot with
-`pip freeze --exclude-editable > requirements.txt`.
+Notebook outputs are stripped on commit by a global nbstripout git filter
+(`uv tool install nbstripout && nbstripout --install --global`); local files keep them.
+
+`uv.lock` pins every package exactly, so `uv sync` rebuilds the same environment
+on any machine. Add or remove packages with `uv add <pkg>` / `uv add --dev <pkg>` /
+`uv remove <pkg>`, which update `pyproject.toml` and `uv.lock` together.
 
 ### Everyday commands
 
 ```bash
-pyenv activate ml-spec-env                     # once per terminal
-pytest                                         # run all tests
-python course1_supervised_learning/w1_univariate_linear_regression/my_code/learning_rate_experiments.py
-ruff check src tests                           # lint my package
+uv run pytest                                  # run all tests
+uv run python course1_supervised_learning/w1_univariate_linear_regression/my_code/learning_rate_experiments.py
+uv run ruff check src tests                    # lint my package
 ```
+
+`uv run` always uses the repo's `.venv`; activating it (`source .venv/bin/activate`)
+is optional.
 
 ### Where new work goes
 
