@@ -20,7 +20,6 @@ from __future__ import annotations
 import matplotlib.pyplot as plt
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
-from sklearn.datasets import make_blobs
 
 # ---------------------------------------------------------------------------
 # Validation helpers
@@ -203,7 +202,8 @@ def lloyd(
 
     labels_old = None
     n_iters = 0
-    for n_iters in range(1, max_iters + 1):
+    # n_iters is read after the loop (it's returned), so B007 is a false positive here.
+    for n_iters in range(1, max_iters + 1):  # noqa: B007
         labels = assign(X, mus)
         if labels_old is not None and np.array_equal(labels, labels_old):
             break  # fixed point: mus already = means of labels
@@ -263,6 +263,8 @@ def plot_clusters(
 
 
 def main() -> None:
+    from sklearn.datasets import make_blobs  # demo-only; keeps the library import light
+
     K = 3
     centers = np.array([[2.0, 4.0], [10.0, -2.0], [12.0, 6.0]])
     X, true_labels = make_blobs(
