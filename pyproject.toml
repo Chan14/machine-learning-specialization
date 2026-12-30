@@ -28,6 +28,8 @@ dependencies = [
     "ipympl>=0.9",
     "hdbscan>=0.8",
     "torch>=2.5",
+    "openpyxl>=3.1.5",
+    "pyarrow>=26.0.1",
 ]
 
 [dependency-groups]
